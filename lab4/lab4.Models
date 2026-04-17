@@ -1,0 +1,95 @@
+﻿
+namespace lab4
+{
+    class lab4
+    {
+    }
+}
+
+using System;
+
+namespace lab4.Models
+{
+    /// <summary>
+    /// Base book model with validation in GetInfo().
+    /// </summary>
+    public class Book
+    {
+        public string? Title { get; set; }
+        public string? Author { get; set; }
+
+        /// <summary>
+        /// Returns "<Title> by <Author>".
+        /// Throws ArgumentException when Title is null/empty/whitespace.
+        /// </summary>
+        public virtual string GetInfo()
+        {
+            if (string.IsNullOrWhiteSpace(Title))
+            {
+                throw new ArgumentException("Title cannot be empty.", nameof(Title));
+            }
+
+            return $"{Title} by {Author}";
+        }
+    }
+
+    /// <summary>
+    /// Magazine inherits Book and validates IssueNumber.
+    /// </summary>
+    public class Magazine : Book
+    {
+        public int IssueNumber { get; set; }
+
+        /// <summary>
+        /// Returns "<Title> - Issue <IssueNumber>".
+        /// Throws ArgumentException when IssueNumber <= 0.
+        /// </summary>
+        public override string GetInfo()
+        {
+            if (IssueNumber <= 0)
+            {
+                throw new ArgumentException("IssueNumber must be greater than zero.", nameof(IssueNumber));
+            }
+
+            return $"{Title} - Issue {IssueNumber}";
+        }
+    }
+
+    /// <summary>
+    /// EBook inherits Book and includes FileSize (e.g., "5MB").
+    /// </summary>
+    public class EBook : Book
+    {
+        public string? FileSize { get; set; }
+
+        /// <summary>
+        /// Returns "<Title> (Ebook, <FileSize>)".
+        /// </summary>
+        public override string GetInfo()
+        {
+            return $"{Title} (Ebook, {FileSize})";
+        }
+    }
+
+    /// <summary>
+    /// Textbook extends Book and requires a non-empty Subject.
+    /// </summary>
+    public class Textbook : Book
+    {
+        public string? Subject { get; set; }
+
+        /// <summary>
+        /// Returns "<Title> by <Author> (Subject: <Subject>)".
+        /// Throws ArgumentException when Subject is null/empty/whitespace.
+        /// </summary>
+        public override string GetInfo()
+        {
+            if (string.IsNullOrWhiteSpace(Subject))
+            {
+                throw new ArgumentException("Subject cannot be empty for a textbook.", nameof(Subject));
+            }
+
+            return $"{Title} by {Author} (Subject: {Subject})";
+        }
+    }
+}
